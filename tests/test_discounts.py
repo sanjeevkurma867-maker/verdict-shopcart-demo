@@ -33,3 +33,7 @@ def test_coupon_below_threshold():
 
 def test_unknown_coupon():
     assert apply_coupon(100, "UNKNOWN") == 100
+
+
+def test_new_discount():
+    assert apply_coupon(180, "SAVE10") == 162

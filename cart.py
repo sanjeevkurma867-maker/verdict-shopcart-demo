@@ -1,3 +1,5 @@
+import math
+
 class Cart:
     def __init__(self):
         self.items = []
@@ -18,13 +20,13 @@ class Cart:
         ]
 
     def line_total(self, item):
-        return item["price"] * item["qty"]
+        return item["price"] * item.get("qty", 1)
 
     def total(self):
-        return round(sum(
+        return math.floor(sum(
             self.line_total(item)
             for item in self.items
-        ), 2)
+        ) * 100) / 100
 
     def average_price(self):
         quantity = sum(
